@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DWINDLE — The Shrinking Word Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-left">
+    <h1>DWINDLE</h1>
+    <p class="tagline">THE SHRINKING WORD GAME · ONE LETTER LESS, EVERY TIME</p>
+  </div>
+  <div class="mast-right">
+    <div class="mast-stat"><span id="roundLabel">ROUND 1 OF 3</span></div>
+    <div class="mast-stat score"><label>TOTAL SCORE</label><b id="totalScore">0</b></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="press">
+    <div class="starter-line">
+      <span class="kicker">THE PRESS SETS IN TYPE:</span>
+      <b id="starterWord">—</b>
+      <span id="stepLabel" class="step-label"></span>
+    </div>
+
+    <div class="current-wrap">
+      <div id="currentTiles" class="tiles big-row" title="Click a block to borrow its letter"></div>
+      <div id="endStamp" class="end-stamp" style="display:none"></div>
+    </div>
+
+    <div class="meter">
+      <span class="meter-label">SHRINK-O-METER</span>
+      <div id="meterSegs" class="meter-segs"></div>
+      <span class="meter-goal">goal: a 3-letter word</span>
+    </div>
+
+    <label class="attempt-label" for="attemptInput">YOUR SHRINK — TYPE A WORD, OR CLICK THE BLOCKS ABOVE</label>
+    <div id="attemptTiles" class="tiles attempt-row"></div>
+    <div class="controls">
+      <input id="attemptInput" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="TYPE YOUR SHRINK">
+      <button id="btnShrink" type="button" class="btn primary">SHRINK IT ⏎</button>
+      <button id="btnNudge" type="button" class="btn">NUDGE −25</button>
+      <button id="btnBank" type="button" class="btn">BANK CHAIN</button>
+    </div>
+    <div id="feedback" class="feedback info" style="display:none"></div>
+
+    <h2 class="section-title">THE CHAIN SO FAR</h2>
+    <div id="chainTower" class="chain-tower"></div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>HOW TO PLAY</h2>
+      <ol class="rules">
+        <li>The press sets one long <b>starter word</b> in type.</li>
+        <li><b>Shrink it:</b> print a real word using <b>exactly one letter fewer</b> — drop one letter, rearrange the rest.</li>
+        <li>Every shrink scores <b>letters × step</b>: the deeper the chain, the richer each word.</li>
+        <li>Reach a <b>3-letter word</b> for the <b>+30 FULL SHRINK</b> bonus.</li>
+        <li>Stuck? Take a <b>NUDGE</b> (−25) or <b>BANK</b> the chain and move on.</li>
+        <li>Three rounds, three starters. <b>No clock</b> — the press rewards thinking, not typing speed.</li>
+      </ol>
+      <p class="sample">A perfect first chain:<br>
+      <b>STARTLING → STARTING → STATING → SATING → STING → TING → TIN</b><br>
+      six shrinks, one tiny survivor.</p>
+      <p class="legend"><span class="swatch in"></span> letter is in the pool &nbsp; <span class="swatch out"></span> letter is not in the word</p>
+    </div>
+
+    <div class="panel">
+      <h2>THE PRESS LEDGER</h2>
+      <div id="ledgerRows" class="ledger"></div>
+      <p class="dict-note">The press dictionary holds <b id="dictCount">—</b> everyday words. If it is not in the dictionary, the press will not print it.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="colophon">
+  DWINDLE · a letterpress word game · every word set by hand, every shrink earned · keyboard and mouse
+</footer>
+
+<div id="roundModal" class="modal" style="display:none">
+  <div class="modal-card">
+    <h2 id="roundModalTitle">ROUND BANKED</h2>
+    <p id="roundModalChain" class="modal-chain"></p>
+    <p id="roundModalScore" class="modal-score"></p>
+    <button id="btnNextRound" type="button" class="btn primary">NEXT ROUND</button>
+  </div>
+</div>
+
+<div id="finalModal" class="modal" style="display:none">
+  <div class="modal-card">
+    <h2>THE PRESS CLOSES</h2>
+    <p class="final-total-label">FINAL SCORE</p>
+    <p id="finalTotal" class="final-total">0</p>
+    <div id="finalChains" class="final-chains"></div>
+    <p id="finalBest" class="modal-score"></p>
+    <button id="btnAgain" type="button" class="btn primary">PRINT AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
